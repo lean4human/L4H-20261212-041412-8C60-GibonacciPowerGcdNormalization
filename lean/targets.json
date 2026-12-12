@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-041412-8C60-GibonacciPowerGcdNormalization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integer seeds $a,b$, let $G_{a,b}(0)=a$, $G_{a,b}(1)=b$, and $G_{a,b}(j+2)=G_{a,b}(j+1)+G_{a,b}(j)$ for every $j\\in\\mathbb N$. Define the nonnegative greatest common divisor of all shifted sums of powers by\n$$\nC_e(a,b;k)=\\gcd_{t\\in\\mathbb N}\\left(\\sum_{i=1}^{k}G_{a,b}(t+i)^e\\right).\n$$\nThe shifts start at zero. The gcd is zero when all the sums are zero.\n\nFor every integer seed pair with $(a,b)\\ne(0,0)$, put $d=\\gcd(a,b)>0$. The exact quotients $a/d$ and $b/d$ form a coprime seed pair. Does the identity\n$$\nC_e(a,b;k)=d^e C_e(a/d,b/d;k)\n$$\nhold for every positive integer $k$ and every integer exponent $e\\ge 3$?",
+          "title": "Normalization of Gibonacci power-sum gcds by the gcd of the initial terms",
+          "value": "This identity reduces the gcd over all shifted power sums with arbitrary integer initial terms to the corresponding gcd with coprime initial terms. The scaling factor is the seed gcd raised to the common exponent."
+        },
+        "zh": {
+          "statement": "对整数初值 $a,b$，令 $G_{a,b}(0)=a$、$G_{a,b}(1)=b$，并对每个 $j\\in\\mathbb N$ 令 $G_{a,b}(j+2)=G_{a,b}(j+1)+G_{a,b}(j)$。定义所有平移所得的连续项幂和的非负最大公约数\n$$\nC_e(a,b;k)=\\gcd_{t\\in\\mathbb N}\\left(\\sum_{i=1}^{k}G_{a,b}(t+i)^e\\right).\n$$\n平移量从零开始。若所有幂和均为零，则约定最大公约数为零。\n\n对任意满足 $(a,b)\\ne(0,0)$ 的整数初值对，令 $d=\\gcd(a,b)>0$。整除所得的 $a/d$ 和 $b/d$ 构成互素初值对。对每个正整数 $k$ 和每个满足 $e\\ge 3$ 的整数指数，恒等式\n$$\nC_e(a,b;k)=d^e C_e(a/d,b/d;k)\n$$\n是否都成立？",
+          "title": "按初值的最大公约数归一化广义斐波那契数幂和的最大公约数",
+          "value": "该恒等式把整数初值的全部平移幂和的最大公约数归约到互素初值的情形，缩放因子为初值最大公约数的相应次幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "aBa Mbirika",
+          "Jürgen Spilker"
+        ],
+        "locator": "Section Six, subsection One, Question Six dot Two, page fourteen",
+        "path": "README.md",
+        "prior_credit": "The paper credits Guyer and Mbirika with the first-power identity in their Theorem Nineteen and proves the square identity in Theorem Three dot Six. The Trureturing formalization proves the higher-power identity for all the seeds, lengths, and exponents in the question.",
+        "revision": "a44618b0c409ffa54a8e85c25ce80a8ace6ad25e",
+        "sha256": "6fca3a455c61ce8d0ed4febf93d2494fb244767f7aa4c5945e6e8a4c1821fa77"
+      },
+      "state": "preparing",
+      "target_digest": "b9574d64f832cff63b13c01f05619e4bb58ae774db9abcdca1b7a3e09dea4f2f"
+    }
+  }
 }
