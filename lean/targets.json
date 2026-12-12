@@ -24,6 +24,30 @@
           "value": "该恒等式把整数初值的全部平移幂和的最大公约数归约到互素初值的情形，缩放因子为初值最大公约数的相应次幂。"
         }
       },
+      "review": {
+        "boundary_cases": "Either seed may be zero. Length one, exponent three and all larger exponents, negative window sums, and zero windows are allowed. The gcd of a family of all zeros is zero.",
+        "correspondence": {
+          "conclusion": "The gcd for the original seeds equals the gcd for the normalized seeds multiplied by the gcd of the initial terms to the common power.",
+          "correspondence": "The target uses the same integer recurrence, inclusive window endpoints, and range of all natural shifts. Taking a natural gcd of the absolute signed sums yields the nonnegative gcd used in the manuscript.",
+          "definitions": "Definition Two dot One gives the integer Fibonacci recurrence. Section One specifies the windows from the shift plus one through the shift plus the window length. Question Six dot Two specifies the two quotient seeds.",
+          "hypotheses": "The integer seeds may have either sign and at least one must be nonzero to form exact normalized seeds. The window length is positive and the exponent is an integer at least three.",
+          "reviewer": "site-review-iHyJ9VyS4kAa_Z5oNUQwRbW5Uw_US6j6xEvWyGqODXw",
+          "scope": "This is the complete higher-power normalization question. Section Six also poses separate cube identities, a higher-power extension of those identities, and a question about periodicity at odd lengths.",
+          "source_statement": "Question Six dot Two on page fourteen of the January 2023 revision asks whether the normalization holds at every exponent at least three."
+        },
+        "dependencies": "The target uses the Mathlib Fibonacci recurrence solution, the inclusive finite sum, the natural set gcd and ordinary integer arithmetic. The proof citation independently supplies the affirmative equality.",
+        "domains": "The seeds range over signed integers. Shifts and recurrence indices range over the naturals including zero. The length and exponent range over the naturals with lower bounds one and three.",
+        "evidence": {
+          "audit_sha256": "d0b0275a822350b4759179e43511bbecc904aaf0dc99ca1208d7abfd3ff2ef4c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1bb168eea2a1a6966c5153a4e3614222bbd1ea4fc49623f319d4606ab0d6a60b"
+        },
+        "nonvacuity": "The initial terms two and zero with length one and exponent three meet every hypothesis and give a positive seed gcd greater than one.",
+        "preparer": "site-publication-a44618b0c409ffa54a8e85c25ce80a8ace6ad25e",
+        "reviewer": "site-review-iHyJ9VyS4kAa_Z5oNUQwRbW5Uw_US6j6xEvWyGqODXw",
+        "source_sha256": "6fca3a455c61ce8d0ed4febf93d2494fb244767f7aa4c5945e6e8a4c1821fa77",
+        "target_digest": "b9574d64f832cff63b13c01f05619e4bb58ae774db9abcdca1b7a3e09dea4f2f"
+      },
       "source": {
         "authors": [
           "aBa Mbirika",
@@ -35,7 +59,7 @@
         "revision": "a44618b0c409ffa54a8e85c25ce80a8ace6ad25e",
         "sha256": "6fca3a455c61ce8d0ed4febf93d2494fb244767f7aa4c5945e6e8a4c1821fa77"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b9574d64f832cff63b13c01f05619e4bb58ae774db9abcdca1b7a3e09dea4f2f"
     }
   }
