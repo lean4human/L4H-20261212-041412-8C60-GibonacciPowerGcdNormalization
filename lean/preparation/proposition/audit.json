@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Indices zero and one are the initial conditions. Terms at index two and later follow the rule stated in Definition Two dot One.",
+      "clause": "integer-fibonacci-recurrence",
+      "conclusion": "The recurrence supplies each term of both sequences used in the equality, with the normalized seeds inserted in the same order.",
+      "definitions": "The integer Fibonacci recurrence solution takes the first seed at index zero and the second seed at index one, then adds successive pairs.",
+      "dependencies": "Mathlib supplies the Fibonacci linear recurrence and its solution constructor. The fixed source theorem explicitly states the seed and recurrence properties.",
+      "hypotheses": "The recurrence accepts every integer pair. The separate normalization hypothesis excludes a pair whose two seeds are both zero.",
+      "nonvacuity": "The pair with first seed zero and second seed one is admissible and gives the ordinary Fibonacci sequence specified by the paper.",
+      "quantifiers": "The source takes two arbitrary signed integer seeds and applies the recurrence at every natural index starting from zero.",
+      "scope_and_credit": "Mbirika and Spilker define the sequence in Definition Two dot One and use it for both seed pairs in their Question Six dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length of one gives single-term windows. A zero window contributes zero, and the all-zero case gives gcd zero.",
+      "clause": "all-shift-power-sum-gcd",
+      "conclusion": "The nonnegative gcd of this entire family is the value used on each side of the normalization equality.",
+      "definitions": "The signed integer sum is formed after raising each term to the chosen power, then its absolute value enters the set gcd.",
+      "dependencies": "Mathlib provides inclusive finite intervals, the range of a natural-indexed function and the natural set gcd of the absolute window sums.",
+      "hypotheses": "Every permitted length gives a nonempty finite window. No positivity, parity or nonvanishing hypothesis is imposed on the window sums.",
+      "nonvacuity": "With first seed zero, second seed one, and window length one, the shift zero window has sum one for every permitted exponent.",
+      "quantifiers": "The shift runs through every natural number including zero. At each shift the finite index runs from one through the common window length.",
+      "scope_and_credit": "Section One of the paper specifies the shifted windows. Question Six dot Two uses the same full-family gcd notation at higher powers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one and exponent three are included. Either seed may be zero, and negative seeds and odd exponents remain admissible.",
+      "clause": "seed-length-and-exponent-domains",
+      "conclusion": "The equality must hold for every allowed combination of seeds, length and exponent, with no restriction on the parity of either number.",
+      "definitions": "The source allows signed seed entries and uses positive lengths. Integer exponents bounded below by three are captured exactly by natural exponents with that bound.",
+      "dependencies": "The target uses integer and natural number types and their ordinary order relations. Coprimality of the input seeds is unnecessary.",
+      "hypotheses": "At least one seed is nonzero so the normalization can divide by their gcd. The positivity of length and the exponent lower bound are explicit hypotheses.",
+      "nonvacuity": "The pair with first seed two and second seed zero, length one and exponent three witnesses simultaneous satisfiability of all hypotheses.",
+      "quantifiers": "The proposition quantifies over each nonzero integer seed pair, each positive natural window length and each natural exponent at least three.",
+      "scope_and_credit": "The domains follow Definition Two dot One, the window convention of Section One and the explicit lower bound in Question Six dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An already coprime pair has gcd one. With exactly one zero seed the quotient of that seed remains zero, including when the other seed is negative.",
+      "clause": "normalization-of-seeds",
+      "conclusion": "The gcd on the right is computed from the two normalized seeds, and the scaling uses the original seed gcd to the window exponent.",
+      "definitions": "The integer coercion of the natural seed gcd is positive for a nonzero pair, and the two integer quotients are ordered as the original seeds.",
+      "dependencies": "The construction uses the nonnegative integer gcd and integer division. The fixed theorem records positivity, exact division and coprimality of the quotients.",
+      "hypotheses": "At least one seed must be nonzero. The gcd then divides each seed, so both divisions are exact and the quotient pair is coprime.",
+      "nonvacuity": "First seed negative two and second seed zero give positive seed gcd two and the normalized pair negative one and zero.",
+      "quantifiers": "For every admissible pair the normalization uses the gcd of those two particular seeds and applies exact integer division to both entries.",
+      "scope_and_credit": "Question Six dot Two specifies this normalization. The paper credits the first-power identity to Guyer and Mbirika and proves the square identity in Theorem Three dot Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Odd powers, signed sums, zero windows, a unit seed gcd and windows of length one all use the same formula.",
+      "clause": "universal-scaling-identity",
+      "conclusion": "The fixed positive proposition is the equality asked in the original yes-or-no question. The last conjunct of the fixed upstream theorem proves this same equality.",
+      "definitions": "The left side is the full-family nonnegative gcd for the original seeds. The right side multiplies the corresponding gcd for the normalized seeds by the seed gcd to the common power.",
+      "dependencies": "The Lean definitions reduce to the upstream recurrence, window sum and set gcd, and the upstream last conjunct supplies the proof for the frozen target.",
+      "hypotheses": "The seed pair is nonzero and the length and exponent have the stated lower bounds. The proposition places no coprimality requirement on the original seeds.",
+      "nonvacuity": "The pair with first seed two and second seed zero at length one and exponent three satisfies the hypotheses and has a scaling factor greater than one.",
+      "quantifiers": "The equality is universal in the seed pair, positive window length, and exponent at least three, using the same length and exponent on both sides.",
+      "scope_and_credit": "Question Six dot Two is the original higher-power question by Mbirika and Spilker. Trureturing supplies the later affirmative formal proof of the full stated range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1bb168eea2a1a6966c5153a4e3614222bbd1ea4fc49623f319d4606ab0d6a60b",
+  "repository": "lean4human/L4H-20261212-041412-8C60-GibonacciPowerGcdNormalization",
+  "reviewer_operation": "site-review-iHyJ9VyS4kAa_Z5oNUQwRbW5Uw_US6j6xEvWyGqODXw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the signed integer recurrence from Definition Two dot One, the entire shift family specified in Section One, the allowed inputs, the exact quotient seeds and the universal equality in Question Six dot Two. The zero pair is excluded because the original quotient construction requires a positive seed gcd. The lower exponent identities are cited historical antecedents. The archived Trureturing declaration proves the equality with the same window, seed and exponent hypotheses.",
+  "source_digest": "6fca3a455c61ce8d0ed4febf93d2494fb244767f7aa4c5945e6e8a4c1821fa77",
+  "target_id": "proposition"
+}
