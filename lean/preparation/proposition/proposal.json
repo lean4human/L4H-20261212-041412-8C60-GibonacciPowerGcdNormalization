@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integer seeds $a,b$, let $G_{a,b}(0)=a$, $G_{a,b}(1)=b$, and $G_{a,b}(j+2)=G_{a,b}(j+1)+G_{a,b}(j)$ for every $j\\in\\mathbb N$.",
+      "id": "integer-fibonacci-recurrence",
+      "lean_fragment": "let gibonacci (x y : ℤ) : ℕ → ℤ :=\n        (Real.fibRec : LinearRecurrence ℤ).mkSol ![x, y]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the nonnegative greatest common divisor of all shifted sums of powers by\n$$\nC_e(a,b;k)=\\gcd_{t\\in\\mathbb N}\\left(\\sum_{i=1}^{k}G_{a,b}(t+i)^e\\right).\n$$\nThe shifts start at zero. The gcd is zero when all the sums are zero.",
+      "id": "all-shift-power-sum-gcd",
+      "lean_fragment": "let powerGcd (x y : ℤ) : ℤ :=\n        (Nat.setGcd (Set.range fun t : ℕ =>\n          (Finset.sum (Finset.Icc 1 k) fun i => gibonacci x y (t + i) ^ e).natAbs) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The seeds satisfy $a,b\\in\\mathbb Z$ and $(a,b)\\ne(0,0)$. The length and exponent satisfy $k,e\\in\\mathbb N$, $k\\ge 1$, and $e\\ge 3$. Either seed may individually be zero.",
+      "id": "seed-length-and-exponent-domains",
+      "lean_fragment": "∀ (a b : ℤ), (a ≠ 0 ∨ b ≠ 0) →\n    ∀ (k : ℕ), 1 ≤ k → ∀ (e : ℕ), 3 ≤ e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer seed pair with $(a,b)\\ne(0,0)$, put $d=\\gcd(a,b)>0$. The exact quotients $a/d$ and $b/d$ form a coprime seed pair.",
+      "id": "normalization-of-seeds",
+      "lean_fragment": "let d : ℤ := Int.gcd a b\n      powerGcd a b = d ^ e * powerGcd (a / d) (b / d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the identity\n$$\nC_e(a,b;k)=d^e C_e(a/d,b/d;k)\n$$\nhold for every positive integer $k$ and every integer exponent $e\\ge 3$?",
+      "id": "universal-scaling-identity",
+      "lean_fragment": "powerGcd a b = d ^ e * powerGcd (a / d) (b / d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a44618b0c409ffa54a8e85c25ce80a8ace6ad25e",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether the known normalization for sums and sums of squares extends to every higher integer power. It keeps all positive window lengths, all natural shifts, and signed initial terms with at least one nonzero entry.",
+      "credit": "aBa Mbirika and Jürgen Spilker posed the higher-power question. They credit Guyer and Mbirika with the first-power identity in Theorem Nineteen and establish the square identity in Theorem Three dot Six. Trureturing supplies the full affirmative formal proof.",
+      "motivation": "The reduction lets one study the gcd of all shifted Gibonacci power sums using only coprime initial terms. The gcd of the original initial terms determines the scaling for each exponent.",
+      "statement": "For integer seeds $a,b$, let $G_{a,b}(0)=a$, $G_{a,b}(1)=b$, and $G_{a,b}(j+2)=G_{a,b}(j+1)+G_{a,b}(j)$ for every $j\\in\\mathbb N$. Define the nonnegative greatest common divisor of all shifted sums of powers by\n$$\nC_e(a,b;k)=\\gcd_{t\\in\\mathbb N}\\left(\\sum_{i=1}^{k}G_{a,b}(t+i)^e\\right).\n$$\nThe shifts start at zero. The gcd is zero when all the sums are zero.\n\nFor every integer seed pair with $(a,b)\\ne(0,0)$, put $d=\\gcd(a,b)>0$. The exact quotients $a/d$ and $b/d$ form a coprime seed pair. Does the identity\n$$\nC_e(a,b;k)=d^e C_e(a/d,b/d;k)\n$$\nhold for every positive integer $k$ and every integer exponent $e\\ge 3$?",
+      "title": "Normalization of Gibonacci power-sum gcds by the gcd of the initial terms"
+    },
+    "zh": {
+      "contribution": "冻结命题询问已知的一次幂和与平方和归一化恒等式能否推广到所有更高的整数幂，并保留所有正窗口长度、所有自然数平移及至少一项非零的带符号初值。",
+      "credit": "aBa Mbirika 和 Jürgen Spilker 提出高次幂问题。原文将一次幂恒等式归功于 Guyer 与 Mbirika 的定理十九，并在定理三点六证明平方和情形。Trureturing 给出覆盖全题的肯定方向形式化证明。",
+      "motivation": "归一化把所有平移窗口的幂和的最大公约数归约到互素初值的情形。原初值的最大公约数按所取指数乘幂，给出缩放因子。",
+      "statement": "对整数初值 $a,b$，令 $G_{a,b}(0)=a$、$G_{a,b}(1)=b$，并对每个 $j\\in\\mathbb N$ 令 $G_{a,b}(j+2)=G_{a,b}(j+1)+G_{a,b}(j)$。定义所有平移所得的连续项幂和的非负最大公约数\n$$\nC_e(a,b;k)=\\gcd_{t\\in\\mathbb N}\\left(\\sum_{i=1}^{k}G_{a,b}(t+i)^e\\right).\n$$\n平移量从零开始。若所有幂和均为零，则约定最大公约数为零。\n\n对任意满足 $(a,b)\\ne(0,0)$ 的整数初值对，令 $d=\\gcd(a,b)>0$。整除所得的 $a/d$ 和 $b/d$ 构成互素初值对。对每个正整数 $k$ 和每个满足 $e\\ge 3$ 的整数指数，恒等式\n$$\nC_e(a,b;k)=d^e C_e(a/d,b/d;k)\n$$\n是否都成立？",
+      "title": "按初值的最大公约数归一化广义斐波那契数幂和的最大公约数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-041412-8C60-GibonacciPowerGcdNormalization",
+  "review_scope": {
+    "boundary_cases": "Either seed may be zero. Length one, exponent three and all larger exponents, negative window sums, and zero windows are allowed. The gcd of a family of all zeros is zero.",
+    "correspondence": {
+      "conclusion": "The gcd for the original seeds equals the gcd for the normalized seeds multiplied by the gcd of the initial terms to the common power.",
+      "correspondence": "The target uses the same integer recurrence, inclusive window endpoints, and range of all natural shifts. Taking a natural gcd of the absolute signed sums yields the nonnegative gcd used in the manuscript.",
+      "definitions": "Definition Two dot One gives the integer Fibonacci recurrence. Section One specifies the windows from the shift plus one through the shift plus the window length. Question Six dot Two specifies the two quotient seeds.",
+      "hypotheses": "The integer seeds may have either sign and at least one must be nonzero to form exact normalized seeds. The window length is positive and the exponent is an integer at least three.",
+      "reviewer": "site-review-iHyJ9VyS4kAa_Z5oNUQwRbW5Uw_US6j6xEvWyGqODXw",
+      "scope": "This is the complete higher-power normalization question. Section Six also poses separate cube identities, a higher-power extension of those identities, and a question about periodicity at odd lengths.",
+      "source_statement": "Question Six dot Two on page fourteen of the January 2023 revision asks whether the normalization holds at every exponent at least three."
+    },
+    "dependencies": "The target uses the Mathlib Fibonacci recurrence solution, the inclusive finite sum, the natural set gcd and ordinary integer arithmetic. The proof citation independently supplies the affirmative equality.",
+    "domains": "The seeds range over signed integers. Shifts and recurrence indices range over the naturals including zero. The length and exponent range over the naturals with lower bounds one and three.",
+    "nonvacuity": "The initial terms two and zero with length one and exponent three meet every hypothesis and give a positive seed gcd greater than one.",
+    "preparer": "site-publication-a44618b0c409ffa54a8e85c25ce80a8ace6ad25e",
+    "reviewer": "site-review-iHyJ9VyS4kAa_Z5oNUQwRbW5Uw_US6j6xEvWyGqODXw",
+    "source_sha256": "6fca3a455c61ce8d0ed4febf93d2494fb244767f7aa4c5945e6e8a4c1821fa77",
+    "target_digest": "b9574d64f832cff63b13c01f05619e4bb58ae774db9abcdca1b7a3e09dea4f2f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "aBa Mbirika",
+      "Jürgen Spilker"
+    ],
+    "locator": "Section Six, subsection One, Question Six dot Two, page fourteen",
+    "path": "README.md",
+    "prior_credit": "The paper credits Guyer and Mbirika with the first-power identity in their Theorem Nineteen and proves the square identity in Theorem Three dot Six. The Trureturing formalization proves the higher-power identity for all the seeds, lengths, and exponents in the question.",
+    "revision": "a44618b0c409ffa54a8e85c25ce80a8ace6ad25e",
+    "sha256": "6fca3a455c61ce8d0ed4febf93d2494fb244767f7aa4c5945e6e8a4c1821fa77"
+  },
+  "source_digest": "6fca3a455c61ce8d0ed4febf93d2494fb244767f7aa4c5945e6e8a4c1821fa77",
+  "sources": {
+    "README.md": {
+      "sha256": "6fca3a455c61ce8d0ed4febf93d2494fb244767f7aa4c5945e6e8a4c1821fa77"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : ℤ), (a ≠ 0 ∨ b ≠ 0) →\n    ∀ (k : ℕ), 1 ≤ k → ∀ (e : ℕ), 3 ≤ e →\n      let gibonacci (x y : ℤ) : ℕ → ℤ :=\n        (Real.fibRec : LinearRecurrence ℤ).mkSol ![x, y]\n      let powerGcd (x y : ℤ) : ℤ :=\n        (Nat.setGcd (Set.range fun t : ℕ =>\n          (Finset.sum (Finset.Icc 1 k) fun i => gibonacci x y (t + i) ^ e).natAbs) : ℤ)\n      let d : ℤ := Int.gcd a b\n      powerGcd a b = d ^ e * powerGcd (a / d) (b / d)\n",
+    "state": "preparing",
+    "target_digest": "b9574d64f832cff63b13c01f05619e4bb58ae774db9abcdca1b7a3e09dea4f2f"
+  },
+  "target_id": "proposition"
+}
